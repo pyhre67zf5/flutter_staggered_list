@@ -93,7 +93,7 @@ class _StaggeredListState extends State<StaggeredList>
   void initState() {
     super.initState();
     _controller = AnimationController(vsync: this, duration: _totalDuration);
-    widget.controller?._attach(_replay);
+    widget.controller?.attach(_replay);
     _controller.forward();
     widget.onReplay?.call();
   }
@@ -102,8 +102,8 @@ class _StaggeredListState extends State<StaggeredList>
   void didUpdateWidget(covariant StaggeredList oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.controller != widget.controller) {
-      oldWidget.controller?._detach(_replay);
-      widget.controller?._attach(_replay);
+      oldWidget.controller?.detach(_replay);
+      widget.controller?.attach(_replay);
     }
     _controller.duration = _totalDuration;
     final rowsChanged = oldWidget.itemCount != widget.itemCount;
@@ -114,7 +114,7 @@ class _StaggeredListState extends State<StaggeredList>
 
   @override
   void dispose() {
-    widget.controller?._detach(_replay);
+    widget.controller?.detach(_replay);
     _controller.dispose();
     super.dispose();
   }
@@ -162,7 +162,7 @@ class _StaggeredListState extends State<StaggeredList>
       itemCount: widget.itemCount,
       itemBuilder: (context, index) {
         final child = widget.itemBuilder(context, index);
-        if (reduceMotion) {
+        if (child == null || reduceMotion) {
           return child;
         }
         return StaggeredItem(
