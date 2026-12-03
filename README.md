@@ -29,7 +29,7 @@ dependencies:
 ## Usage
 
 ```dart
-import 'package:flutter_staggered_list/flutter_staggered_list.dart';
+import 'package:flutter_staggered_list/staggered_list.dart';
 
 class InboxPage extends StatefulWidget {
   const InboxPage({super.key});
