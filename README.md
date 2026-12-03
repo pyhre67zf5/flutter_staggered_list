@@ -108,7 +108,15 @@ lib/
   src/staggered_item.dart      fade + slide wrapper per row
 ```
 
-An `example/` app is planned on a feature branch.
+## Example
+
+`example/` is a runnable transaction feed with a replay button and a stagger
+slider:
+
+```sh
+cd example
+flutter run
+```
 
 ## License
 
