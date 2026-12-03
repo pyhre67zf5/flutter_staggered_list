@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_staggered_list/flutter_staggered_list.dart';
+import 'package:flutter_staggered_list/staggered_list.dart';
 
 void main() => runApp(const StaggerExampleApp());
 
@@ -46,7 +46,7 @@ class _FeedPageState extends State<FeedPage> {
 
   @override
   void dispose() {
-    _list.dispose;
+    _list.dispose();
     super.dispose();
   }
 
@@ -90,7 +90,7 @@ class _FeedPageState extends State<FeedPage> {
               padding: const EdgeInsets.symmetric(horizontal: 16),
               stagger: Duration(milliseconds: _staggerMs.round()),
               itemCount: _entries.length,
-              itemBuilder: (context, index) {
+              itemBuilder: (BuildContext context, int index) {
                 final entry = _entries[index];
                 return Card(
                   child: ListTile(
