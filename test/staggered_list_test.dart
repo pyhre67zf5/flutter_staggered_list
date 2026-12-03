@@ -1,17 +1,17 @@
 import 'package:flutter/widgets.dart';
-import 'package:flutter_staggered_list/flutter_staggered_list.dart';
+import 'package:flutter_staggered_list/staggered_list.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Widget _host(Widget child) =>
     Directionality(textDirection: TextDirection.ltr, child: child);
 
 Widget _list(StaggeredListController controller) => _host(
-  StaggeredList(
-    controller: controller,
-    itemCount: 3,
-    itemBuilder: (context, index) => Text('row $index'),
-  ),
-);
+      StaggeredList(
+        controller: controller,
+        itemCount: 3,
+        itemBuilder: (BuildContext context, int index) => Text('row $index'),
+      ),
+    );
 
 void main() {
   testWidgets('rows start hidden and settle at full opacity', (tester) async {
