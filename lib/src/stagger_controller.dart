@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 /// Replays a [StaggeredList] from outside its widget tree.
 ///
 /// Hold the instance in a state object or controller and dispose it with the
@@ -19,9 +21,14 @@ class StaggeredListController {
   /// Restarts the entrance animation. Does nothing while detached.
   void replay() => _replay?.call();
 
-  void _attach(VoidCallback replay) => _replay = replay;
+  /// Detaches the list. Call from the owner's `dispose`.
+  void dispose() => _replay = null;
 
-  void _detach(VoidCallback replay) {
+  /// Wires a list to this handle. Called by [StaggeredList] on mount.
+  void attach(VoidCallback replay) => _replay = replay;
+
+  /// Unwires a list. Called by [StaggeredList] on unmount.
+  void detach(VoidCallback replay) {
     if (_replay == replay) {
       _replay = null;
     }
